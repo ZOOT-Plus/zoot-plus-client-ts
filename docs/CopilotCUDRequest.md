@@ -9,7 +9,7 @@ Name | Type
 ------------ | -------------
 `id` | number
 `content` | string
-`status` | [CopilotSetStatus](CopilotSetStatus.md)
+`status` | string
 `type` | string
 
 ## Example

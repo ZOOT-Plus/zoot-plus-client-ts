@@ -10,6 +10,7 @@ All URIs are relative to *http://localhost:8848*
 | [**modifyStatus**](CopilotControllerApi.md#modifystatus) | **GET** /copilot/status | 修改通知状态 |
 | [**queriesCopilot**](CopilotControllerApi.md#queriescopilot) | **GET** /copilot/query | 分页查询作业，提供登录凭据时查询用户自己的作业 |
 | [**ratesCopilotOperation**](CopilotControllerApi.md#ratescopilotoperation) | **POST** /copilot/rating | 为作业评分 |
+| [**recommendations**](CopilotControllerApi.md#recommendations) | **GET** /copilot/recommendations | 基于公开自动作业推荐干员养成 |
 | [**updateCopilot**](CopilotControllerApi.md#updatecopilot) | **POST** /copilot/update | 更新作业 |
 | [**uploadCopilot**](CopilotControllerApi.md#uploadcopilotoperation) | **POST** /copilot/upload | 上传作业 |
 
@@ -458,6 +459,98 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **0** | 评分结果 |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## recommendations
+
+> MaaResultRecommendationResult recommendations(days, scope, stageId, category, activity, minOperationCount, includeClosed, includeAlternatives, includeUncertain, coverage)
+
+基于公开自动作业推荐干员养成
+
+### Example
+
+```ts
+import {
+  Configuration,
+  CopilotControllerApi,
+} from 'zoot-plus-client';
+import type { RecommendationsRequest } from 'zoot-plus-client';
+
+async function example() {
+  console.log("🚀 Testing zoot-plus-client SDK...");
+  const api = new CopilotControllerApi();
+
+  const body = {
+    // 0 | 90 | 180 | 365 (optional)
+    days: 56,
+    // 'RECENT' | 'PERMANENT' | 'HISTORY' (optional)
+    scope: scope_example,
+    // string (optional)
+    stageId: stageId_example,
+    // string (optional)
+    category: category_example,
+    // string (optional)
+    activity: activity_example,
+    // 1 | 5 | 10 (optional)
+    minOperationCount: 56,
+    // boolean (optional)
+    includeClosed: true,
+    // boolean (optional)
+    includeAlternatives: true,
+    // boolean (optional)
+    includeUncertain: true,
+    // 0.6 | 0.8 | 0.9 (optional)
+    coverage: 1.2,
+  } satisfies RecommendationsRequest;
+
+  try {
+    const data = await api.recommendations(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **days** | `0`, `90`, `180`, `365` |  | [Optional] [Defaults to `undefined`] [Enum: 0, 90, 180, 365] |
+| **scope** | `RECENT`, `PERMANENT`, `HISTORY` |  | [Optional] [Defaults to `undefined`] [Enum: RECENT, PERMANENT, HISTORY] |
+| **stageId** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **category** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **activity** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **minOperationCount** | `1`, `5`, `10` |  | [Optional] [Defaults to `undefined`] [Enum: 1, 5, 10] |
+| **includeClosed** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **includeAlternatives** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **includeUncertain** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **coverage** | `0.6`, `0.8`, `0.9` |  | [Optional] [Defaults to `undefined`] [Enum: 0.6, 0.8, 0.9] |
+
+### Return type
+
+[**MaaResultRecommendationResult**](MaaResultRecommendationResult.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `*/*`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

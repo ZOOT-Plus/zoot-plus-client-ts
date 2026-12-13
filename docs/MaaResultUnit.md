@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `statusCode` | number
 `message` | string
+`data` | any
 
 ## Example
 
@@ -18,6 +19,7 @@ import type { MaaResultUnit } from 'zoot-plus-client'
 const example = {
   "statusCode": null,
   "message": null,
+  "data": null,
 } satisfies MaaResultUnit
 
 console.log(example)
