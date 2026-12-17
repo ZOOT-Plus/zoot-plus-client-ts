@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `content` | string
 `id` | number
+`status` | string
 
 ## Example
 
@@ -18,6 +19,7 @@ import type { PrtsCUDRequest } from 'zoot-plus-client'
 const example = {
   "content": null,
   "id": null,
+  "status": null,
 } satisfies PrtsCUDRequest
 
 console.log(example)

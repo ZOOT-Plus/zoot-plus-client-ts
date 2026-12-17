@@ -1,7 +1,7 @@
 
 # CopilotSetStatus
 
-作业/作业集的公开程度  命名失误，已经改不了嘞
+作业和作业集的可见性
 
 ## Properties
 

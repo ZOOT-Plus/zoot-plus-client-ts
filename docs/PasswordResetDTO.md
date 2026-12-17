@@ -1,7 +1,7 @@
 
 # PasswordResetDTO
 
-通过邮件修改密码请求
+使用邮箱验证码重置密码，无需原密码。
 
 ## Properties
 

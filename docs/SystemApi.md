@@ -5,8 +5,8 @@ All URIs are relative to *http://localhost:8848*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**getIntraProcessCacheStat**](SystemApi.md#getintraprocesscachestat) | **GET** /cache/stat | 返回进程内缓存统计信息 |
-| [**getSystemVersion**](SystemApi.md#getsystemversion) | **GET** /version | Gets the current version of the server. |
-| [**test**](SystemApi.md#test) | **GET** / | Tests if the server is ready. |
+| [**getSystemVersion**](SystemApi.md#getsystemversion) | **GET** /version | 获取服务版本 |
+| [**test**](SystemApi.md#test) | **GET** / | 检查服务是否就绪 |
 
 
 
@@ -64,7 +64,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | [MaaResult&lt;Map&lt;String, CacheStatInfo&gt;&gt;] |  -  |
+| **200** | 按缓存名称分组的命中、加载和淘汰统计 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -73,9 +73,9 @@ No authorization required
 
 > MaaResultMaaSystemInfo getSystemVersion()
 
-Gets the current version of the server.
+获取服务版本
 
-Gets the current version of the server.
+获取服务版本
 
 ### Example
 
@@ -123,7 +123,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | 系统版本信息 |  -  |
+| **200** | 构建版本和 Git 提交信息 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -132,9 +132,9 @@ No authorization required
 
 > MaaResult test()
 
-Tests if the server is ready.
+检查服务是否就绪
 
-Tests if the server is ready.
+检查服务是否就绪
 
 ### Example
 
@@ -182,7 +182,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | 系统启动信息 |  -  |
+| **200** | 服务运行提示，响应会延迟一秒 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

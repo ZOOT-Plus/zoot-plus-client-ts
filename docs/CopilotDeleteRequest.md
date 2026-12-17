@@ -1,7 +1,7 @@
 
 # CopilotDeleteRequest
 
-删除作业仅需 id，与类型无关，故独立出 CUD 的 sealed 体系，避免要求客户端附带 type 判别字段。
+删除作业只需提供 id，无需指定 type。
 
 ## Properties
 

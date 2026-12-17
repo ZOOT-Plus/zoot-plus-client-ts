@@ -1,7 +1,7 @@
 
 # LevelVersions
 
-`/arknights/level/v2/version` 的响应体：一次往返拿到两个变体的当前版本号。
+full 对应完整列表，lite 对应精简列表。
 
 ## Properties
 
