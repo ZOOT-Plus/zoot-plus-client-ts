@@ -1,7 +1,7 @@
 
 # PasswordResetVCodeDTO
 
-通过邮件修改密码发送验证码请求
+密码重置验证码只发往已注册的邮箱。
 
 ## Properties
 

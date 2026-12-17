@@ -24,7 +24,7 @@ Name | Type
 `like` | number
 `dislike` | number
 `commentStatus` | string
-`status` | [CopilotSetStatus](CopilotSetStatus.md)
+`status` | string
 
 ## Example
 

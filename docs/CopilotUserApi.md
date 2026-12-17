@@ -25,7 +25,7 @@ All URIs are relative to *http://localhost:8848*
 
 批量获取用户信息
 
-批量获取用户信息
+每次最多查询 50 个 ID，按传入顺序返回，跳过不存在的用户。
 
 ### Example
 
@@ -92,7 +92,7 @@ No authorization required
 
 获取当前登录用户信息
 
-获取当前登录用户信息
+需登录。用户不存在时，响应体中的 status_code 为 404。
 
 ### Example
 
@@ -155,7 +155,7 @@ This endpoint does not need any parameter.
 
 查询用户信息
 
-查询用户信息（附带与当前用户的关系）
+登录后查询会附带关注关系和特别关注状态。
 
 ### Example
 
@@ -223,7 +223,7 @@ No authorization required
 
 用户登录
 
-用户登录
+登录成功后返回访问令牌、刷新令牌和用户信息。
 
 ### Example
 
@@ -239,7 +239,7 @@ async function example() {
   const api = new CopilotUserApi();
 
   const body = {
-    // LoginDTO | 登录参数
+    // LoginDTO | 邮箱和密码
     loginDTO: ...,
   } satisfies LoginRequest;
 
@@ -260,7 +260,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **loginDTO** | [LoginDTO](LoginDTO.md) | 登录参数 | |
+| **loginDTO** | [LoginDTO](LoginDTO.md) | 邮箱和密码 | |
 
 ### Return type
 
@@ -290,7 +290,7 @@ No authorization required
 
 重置密码
 
-邮箱重置密码
+使用已注册邮箱收到的验证码重置密码。
 
 ### Example
 
@@ -306,7 +306,7 @@ async function example() {
   const api = new CopilotUserApi();
 
   const body = {
-    // PasswordResetDTO | 通过邮箱修改密码请求
+    // PasswordResetDTO | 邮箱、验证码和新密码
     passwordResetDTO: ...,
   } satisfies PasswordResetRequest;
 
@@ -327,7 +327,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **passwordResetDTO** | [PasswordResetDTO](PasswordResetDTO.md) | 通过邮箱修改密码请求 | |
+| **passwordResetDTO** | [PasswordResetDTO](PasswordResetDTO.md) | 邮箱、验证码和新密码 | |
 
 ### Return type
 
@@ -357,7 +357,7 @@ No authorization required
 
 发送用于重置密码的验证码
 
-验证码重置密码功能：  发送验证码用于重置
+仅向已注册的邮箱发送验证码。
 
 ### Example
 
@@ -424,7 +424,7 @@ No authorization required
 
 刷新token
 
-刷新token
+使用请求体中的刷新令牌换取访问令牌。下次刷新应使用本次响应中的刷新令牌。
 
 ### Example
 
@@ -440,7 +440,7 @@ async function example() {
   const api = new CopilotUserApi();
 
   const body = {
-    // RefreshReq | http请求，用于获取请求头
+    // RefreshReq | 登录或上次刷新时返回的刷新令牌
     refreshReq: ...,
   } satisfies RefreshRequest;
 
@@ -461,7 +461,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **refreshReq** | [RefreshReq](RefreshReq.md) | http请求，用于获取请求头 | |
+| **refreshReq** | [RefreshReq](RefreshReq.md) | 登录或上次刷新时返回的刷新令牌 | |
 
 ### Return type
 
@@ -491,7 +491,7 @@ No authorization required
 
 用户注册
 
-用户注册
+用户名去除首尾空白后长度须为 4 至 24 个字符。
 
 ### Example
 
@@ -507,7 +507,7 @@ async function example() {
   const api = new CopilotUserApi();
 
   const body = {
-    // RegisterDTO | 传入用户参数
+    // RegisterDTO | 用户名、邮箱、密码和注册验证码
     registerDTO: ...,
   } satisfies RegisterRequest;
 
@@ -528,7 +528,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **registerDTO** | [RegisterDTO](RegisterDTO.md) | 传入用户参数 | |
+| **registerDTO** | [RegisterDTO](RegisterDTO.md) | 用户名、邮箱、密码和注册验证码 | |
 
 ### Return type
 
@@ -558,7 +558,7 @@ No authorization required
 
 用户模糊搜索
 
-用户模糊搜索
+按用户名子串匹配，% 和 _ 按字面处理。页码从 1 开始，每页最多 50 条。
 
 ### Example
 
@@ -631,7 +631,7 @@ No authorization required
 
 注册时发送验证码
 
-获得注册时的验证码
+仅向未注册的邮箱发送验证码。
 
 ### Example
 
@@ -698,7 +698,7 @@ No authorization required
 
 更新用户详细信息
 
-更新用户详细信息
+仅支持修改用户名，去除首尾空白后长度须为 4 至 24 个字符。
 
 ### Example
 
@@ -718,7 +718,7 @@ async function example() {
   const api = new CopilotUserApi(config);
 
   const body = {
-    // UserInfoUpdateDTO | 用户信息参数
+    // UserInfoUpdateDTO | 新用户名
     userInfoUpdateDTO: ...,
   } satisfies UpdateInfoRequest;
 
@@ -739,7 +739,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **userInfoUpdateDTO** | [UserInfoUpdateDTO](UserInfoUpdateDTO.md) | 用户信息参数 | |
+| **userInfoUpdateDTO** | [UserInfoUpdateDTO](UserInfoUpdateDTO.md) | 新用户名 | |
 
 ### Return type
 
