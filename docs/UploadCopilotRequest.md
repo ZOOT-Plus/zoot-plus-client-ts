@@ -6,8 +6,8 @@
 
 Name | Type
 ------------ | -------------
-`id` | number
 `content` | string
+`id` | number
 `status` | string
 `type` | string
 
@@ -18,8 +18,8 @@ import type { UploadCopilotRequest } from 'zoot-plus-client'
 
 // TODO: Update the object below with actual values
 const example = {
-  "id": null,
   "content": null,
+  "id": null,
   "status": null,
   "type": null,
 } satisfies UploadCopilotRequest

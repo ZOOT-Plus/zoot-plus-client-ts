@@ -77,7 +77,7 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
@@ -146,13 +146,13 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **0** | 删除作业结果 |  -  |
+| **200** | 删除作业结果 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -174,7 +174,11 @@ import type { GetCopilotByIdRequest } from 'zoot-plus-client';
 
 async function example() {
   console.log("🚀 Testing zoot-plus-client SDK...");
-  const api = new CopilotControllerApi();
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Jwt
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new CopilotControllerApi(config);
 
   const body = {
     // number | 作业id
@@ -206,18 +210,18 @@ example().catch(console.error);
 
 ### Authorization
 
-No authorization required
+[Jwt](../README.md#Jwt)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **0** | 作业信息 |  -  |
+| **200** | 作业信息 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -283,13 +287,13 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **0** | success |  -  |
+| **200** | success |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -311,7 +315,11 @@ import type { QueriesCopilotRequest } from 'zoot-plus-client';
 
 async function example() {
   console.log("🚀 Testing zoot-plus-client SDK...");
-  const api = new CopilotControllerApi();
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Jwt
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new CopilotControllerApi(config);
 
   const body = {
     // number (optional)
@@ -382,18 +390,18 @@ example().catch(console.error);
 
 ### Authorization
 
-No authorization required
+[Jwt](../README.md#Jwt)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **0** | 作业信息 |  -  |
+| **200** | 作业信息 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -415,7 +423,11 @@ import type { RatesCopilotOperationRequest } from 'zoot-plus-client';
 
 async function example() {
   console.log("🚀 Testing zoot-plus-client SDK...");
-  const api = new CopilotControllerApi();
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Jwt
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new CopilotControllerApi(config);
 
   const body = {
     // CopilotRatingReq
@@ -447,18 +459,18 @@ example().catch(console.error);
 
 ### Authorization
 
-No authorization required
+[Jwt](../README.md#Jwt)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **0** | 评分结果 |  -  |
+| **200** | 评分结果 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -544,7 +556,7 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
@@ -613,13 +625,13 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **0** | 更新结果 |  -  |
+| **200** | 更新结果 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -682,13 +694,13 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **0** | 上传作业结果 |  -  |
+| **200** | 上传作业结果 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

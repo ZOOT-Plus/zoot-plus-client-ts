@@ -72,7 +72,7 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
@@ -141,13 +141,13 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **0** | 作业集id |  -  |
+| **200** | 作业集id |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -210,7 +210,7 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
@@ -238,7 +238,11 @@ import type { GetSetRequest } from 'zoot-plus-client';
 
 async function example() {
   console.log("🚀 Testing zoot-plus-client SDK...");
-  const api = new CopilotSetApi();
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Jwt
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new CopilotSetApi(config);
 
   const body = {
     // number | 作业集id
@@ -270,18 +274,18 @@ example().catch(console.error);
 
 ### Authorization
 
-No authorization required
+[Jwt](../README.md#Jwt)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **0** | 作业集详情 |  -  |
+| **200** | 作业集详情 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -303,7 +307,11 @@ import type { QuerySetsRequest } from 'zoot-plus-client';
 
 async function example() {
   console.log("🚀 Testing zoot-plus-client SDK...");
-  const api = new CopilotSetApi();
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Jwt
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new CopilotSetApi(config);
 
   const body = {
     // CopilotSetQuery
@@ -335,18 +343,18 @@ example().catch(console.error);
 
 ### Authorization
 
-No authorization required
+[Jwt](../README.md#Jwt)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **0** | 作业集id |  -  |
+| **200** | 作业集id |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -409,7 +417,7 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
@@ -478,7 +486,7 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `*/*`
+- **Accept**: `application/json`
 
 
 ### HTTP response details

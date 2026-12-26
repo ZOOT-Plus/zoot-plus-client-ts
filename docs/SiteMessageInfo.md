@@ -16,7 +16,6 @@ Name | Type
 `createdAt` | Date
 `readAt` | Date
 `isRead` | boolean
-`read` | boolean
 
 ## Example
 
@@ -35,7 +34,6 @@ const example = {
   "createdAt": null,
   "readAt": null,
   "isRead": null,
-  "read": null,
 } satisfies SiteMessageInfo
 
 console.log(example)
