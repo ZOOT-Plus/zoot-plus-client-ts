@@ -10,7 +10,7 @@ Name | Type
 `name` | string
 `role` | string
 `rarity` | number
-`modules` | Array&lt;number&gt;
+`modules` | Array&lt;number | null&gt;
 
 ## Example
 

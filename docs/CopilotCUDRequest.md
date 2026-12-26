@@ -7,8 +7,8 @@ type 指定作业类型：PRTS 为自动化脚本，VIDEO 为视频。省略或�
 
 Name | Type
 ------------ | -------------
-`id` | number
 `content` | string
+`id` | number
 `status` | string
 `type` | string
 
@@ -19,8 +19,8 @@ import type { CopilotCUDRequest } from 'zoot-plus-client'
 
 // TODO: Update the object below with actual values
 const example = {
-  "id": null,
   "content": null,
+  "id": null,
   "status": null,
   "type": null,
 } satisfies CopilotCUDRequest
