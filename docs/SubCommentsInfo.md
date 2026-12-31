@@ -13,6 +13,7 @@ Name | Type
 `uploadTime` | Date
 `like` | number
 `dislike` | number
+`ratingType` | number
 `fromCommentId` | number
 `mainCommentId` | number
 `deleted` | boolean
@@ -31,6 +32,7 @@ const example = {
   "uploadTime": null,
   "like": null,
   "dislike": null,
+  "ratingType": null,
   "fromCommentId": null,
   "mainCommentId": null,
   "deleted": null,

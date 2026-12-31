@@ -13,6 +13,7 @@ Name | Type
 `uploadTime` | Date
 `like` | number
 `dislike` | number
+`ratingType` | number
 `topping` | boolean
 `subCommentsInfos` | [Array&lt;SubCommentsInfo&gt;](SubCommentsInfo.md)
 
@@ -30,6 +31,7 @@ const example = {
   "uploadTime": null,
   "like": null,
   "dislike": null,
+  "ratingType": null,
   "topping": null,
   "subCommentsInfos": null,
 } satisfies CommentsInfo

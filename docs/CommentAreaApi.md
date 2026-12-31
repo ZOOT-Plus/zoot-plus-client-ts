@@ -6,7 +6,7 @@ All URIs are relative to *http://localhost:8848*
 |------------- | ------------- | -------------|
 | [**deleteComments**](CommentAreaApi.md#deletecomments) | **POST** /comments/delete | 删除评论 |
 | [**modifyStatus1**](CommentAreaApi.md#modifystatus1) | **GET** /comments/status | 设置通知接收状态 |
-| [**queriesCommentsArea**](CommentAreaApi.md#queriescommentsarea) | **GET** /comments/query | 分页查询评论 |
+| [**queriesCommentsArea**](CommentAreaApi.md#queriescommentsarea) | **GET** /comments/query | 分页查询评论，按登录账号或匿名 IP 返回当前用户的赞踩状态 |
 | [**ratesComments**](CommentAreaApi.md#ratescomments) | **POST** /comments/rating | 为评论点赞 |
 | [**sendComments**](CommentAreaApi.md#sendcomments) | **POST** /comments/add | 发送评论 |
 | [**toppingComments**](CommentAreaApi.md#toppingcomments) | **POST** /comments/topping | 为评论置顶/取消置顶 |
@@ -158,7 +158,7 @@ example().catch(console.error);
 
 > MaaResultCommentsAreaInfo queriesCommentsArea(copilotId, page, limit, desc, orderBy, justSeeId)
 
-分页查询评论
+分页查询评论，按登录账号或匿名 IP 返回当前用户的赞踩状态
 
 ### Example
 
@@ -171,7 +171,11 @@ import type { QueriesCommentsAreaRequest } from 'zoot-plus-client';
 
 async function example() {
   console.log("🚀 Testing zoot-plus-client SDK...");
-  const api = new CommentAreaApi();
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Jwt
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new CommentAreaApi(config);
 
   const body = {
     // number
@@ -218,7 +222,7 @@ example().catch(console.error);
 
 ### Authorization
 
-No authorization required
+[Jwt](../README.md#Jwt)
 
 ### HTTP request headers
 
