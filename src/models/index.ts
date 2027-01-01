@@ -2,6 +2,7 @@
 /* eslint-disable */
 export * from './ArkLevelInfo';
 export * from './ArkLevelInfoV2';
+export * from './BackupStatus';
 export * from './CacheStatInfo';
 export * from './CommentsAddDTO';
 export * from './CommentsAreaInfo';
@@ -29,6 +30,7 @@ export * from './LevelVersions';
 export * from './LoginDTO';
 export * from './MaaLoginRsp';
 export * from './MaaResult';
+export * from './MaaResultBackupStatus';
 export * from './MaaResultBoolean';
 export * from './MaaResultCommentsAreaInfo';
 export * from './MaaResultCopilotInfo';
